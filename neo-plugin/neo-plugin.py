@@ -21,7 +21,8 @@ class NeoPlugin(commands.Cog):
             callback=self.report,
             allowed_contexts=discord.app_commands.AppCommandContext(
                 guild=True,
-                dm_channel=True
+                dm_channel=True,
+                private_channel=True
             ),
             allowed_installs=discord.app_commands.AppInstallationType(
                 guild=True,
