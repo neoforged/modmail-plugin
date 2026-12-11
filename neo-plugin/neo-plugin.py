@@ -82,7 +82,7 @@ class NeoPlugin(commands.Cog):
                     await thread.wait_until_ready()
 
                 self.bot.loop.create_task(self.bot.api.append_log(message=DummyMessage(ProxyMessage(
-                    interaction.id, int.user.id, interaction.user, "Report of message from " + str(message.author.id) + ":\nReport message:\n" + self.reason.value + "\n\nReported message content:\n>>> " + message.content
+                    interaction.id, int.user.id, interaction.user, "Report of message from " + str(message.author.id) + ":\nReport reason:\n" + self.reason.value + "\n\nReported message content:\n>>> " + message.content
                 )), channel_id=thread.channel.id))
 
                 embed = discord.Embed(
