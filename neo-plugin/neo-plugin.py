@@ -86,7 +86,7 @@ class NeoPlugin(commands.Cog):
                     description=">>> " + message.content
                 )
                 embed.set_author(name=int.user.name, icon_url=int.user.display_avatar.url)
-                embed.set_footer(text=message.author.name + " | " + str(message.author.id), icon_url=message.author.display_avatar.url)
+                embed.set_footer(text="Message author: " + message.author.name + " | " + str(message.author.id), icon_url=message.author.display_avatar.url)
                 embed.add_field(name="Reported Message", value=message.jump_url + " (" + str(message.id) + ")")
                 embed.add_field(name="Reported User", value=message.author.mention + " (" + str(message.author.id) + ")")
                 embed.add_field(name="Report Reason", value=self.reason.value)
