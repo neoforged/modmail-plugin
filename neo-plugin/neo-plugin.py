@@ -75,23 +75,26 @@ class NeoPlugin(commands.Cog):
             )
 
             async def on_submit(self, int: discord.Interaction):
+                await int.response.defer()
+
                 thread = await self.bot.threads.find_or_create(interaction.user)
                 if not thread.ready:
                     await thread.wait_until_ready()
 
                 embed = discord.Embed(
-                    title="Received report from user",
+                    title="Received report from " + int.user.mention,
                     description=">>> " + message.content
                 )
-                embed.set_author(name=message.author.name, icon_url=message.author.display_avatar.url)
-                embed.add_field(name="Message", value=message.jump_url)
-                embed.add_field(name="User", value=message.author.mention + " (" + str(message.author.id) + ")")
+                embed.set_author(name=int.user.name, icon_url=int.user.display_avatar.url)
+                embed.set_footer(text=message.author.name + " | " + str(message.author.id), icon_url=message.author.display_avatar.url)
+                embed.add_field(name="Reported Message", value=message.jump_url + " (" + str(message.id) + ")")
+                embed.add_field(name="Reported User", value=message.author.mention + " (" + str(message.author.id) + ")")
                 embed.add_field(name="Report Reason", value=self.reason.value)
                 self.bot.loop.create_task(self.submit_report(int, thread, embed))
 
             async def submit_report(self, int: discord.Interaction, thread: Thread, embed: discord.Embed):
                 await thread.channel.send(embed=embed)
-                await int.response.send_message('Your report has been submitted. Moderators will contact you via DMs received through this bot.', ephemeral=True)
+                await int.response.edit_message(content='Your report has been submitted. Moderators will contact you via DMs received through this bot.', ephemeral=True)
 
         await interaction.response.send_modal(Form(self.bot))
 
