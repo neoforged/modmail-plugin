@@ -94,7 +94,7 @@ class NeoPlugin(commands.Cog):
 
             async def submit_report(self, int: discord.Interaction, thread: Thread, embed: discord.Embed):
                 await thread.channel.send(embed=embed)
-                await int.response.edit_message(content='Your report has been submitted. Moderators will contact you via DMs received through this bot.')
+                await int.edit_original_response(content='Your report has been submitted. Moderators will contact you via DMs received through this bot.')
 
         await interaction.response.send_modal(Form(self.bot))
 
