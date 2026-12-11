@@ -18,7 +18,15 @@ class NeoPlugin(commands.Cog):
 
         self.bot.tree.add_command(app_commands.ContextMenu(
             name="Report",
-            callback=self.report
+            callback=self.report,
+            allowed_contexts=discord.app_commands.AppCommandContext(
+                guild=True,
+                dm_channel=True
+            ),
+            allowed_installs=discord.app_commands.AppInstallationType(
+                guild=True,
+                user=True
+            )
         ))
 
     async def config_option_autocomplete(self, interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]:
@@ -72,9 +80,12 @@ class NeoPlugin(commands.Cog):
 
                 embed = discord.Embed(
                     title="Received report from user",
-                    description=self.reason.value
+                    description=">>> " + message.content
                 )
+                embed.set_author(name=message.author.name, icon_url=message.author.display_avatar.url)
                 embed.add_field(name="Message", value=message.jump_url)
+                embed.add_field(name="User", value=message.author.mention + " (" + str(message.author.id) + ")")
+                embed.add_field(name="Report Reason", value=self.reason.value)
                 self.bot.loop.create_task(self.submit_report(int, thread, embed))
 
             async def submit_report(self, int: discord.Interaction, thread: Thread, embed: discord.Embed):
