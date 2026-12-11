@@ -75,14 +75,14 @@ class NeoPlugin(commands.Cog):
             )
 
             async def on_submit(self, int: discord.Interaction):
-                await int.response.defer()
+                await int.response.send_message(content="Reporting message...", ephemeral=True)
 
                 thread = await self.bot.threads.find_or_create(interaction.user)
                 if not thread.ready:
                     await thread.wait_until_ready()
 
                 embed = discord.Embed(
-                    title="Received report from " + int.user.mention,
+                    title="Received report from " + int.user.display_name,
                     description=">>> " + message.content
                 )
                 embed.set_author(name=int.user.name, icon_url=int.user.display_avatar.url)
